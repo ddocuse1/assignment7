@@ -1,0 +1,128 @@
+\documentclass{article}
+
+\usepackage{pawlowski}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{graphicx}
+
+\begin{document}
+
+\title{Assignment 7}
+\author{Dustin Docusen}
+
+\maketitle
+\section{Numerical Derivation Techniques}
+Let $h$ represent some step size along the x-axis. The Taylor series expansion for $f(x+h)$ is 
+\begin{align}
+    f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x)+\frac{h^3}{6}f^{(3)}(x)+...\ .
+    \label{pos_step}
+\end{align}
+The Taylor series expansion for $f(x-h)$ is
+\begin{align}
+    f(x-h)=f(x)-hf'(x)+\frac{h^2}{2}f''(x)-\frac{h^3}{6}f^{(3)}(x)+... \ .\label{neg_step}
+\end{align}
+\subsection{Central Differencing}
+Subtract eq. \ref{neg_step} from eq. \ref{pos_step} to obtain the difference in $f(x)$ over the interval $2h$, which is centered around some $x$.
+\begin{align}
+    f(x+h)-f(x-h)=2hf'(x)+\frac{2h^3}{6}f^{(3)}(x)+...\ .
+    \label{step_diff}
+\end{align}
+This is not an exact technique, but rather an approximation. The error is a result of truncating eq. \ref{step_diff} after the $2hf'(x)$ term. Then, to approximate $f'(x)$, divide both sides by $2h$.
+\begin{align}
+    f'(x)=\frac{f(x+h)-f(x-h)}{2h}\ .
+    \label{central_diff}
+\end{align}
+
+\subsection{Three-Point Forward Differencing}
+Replace $h$ by $2h$ in eq. \ref{pos_step} to get
+\begin{align}
+    f(x+2h)=f(x)+2hf'(x)+\frac{4h^2}{2}f''(x)+\frac{8h^3}{6}f^{(3)}(x)+...\ .
+    \label{2pos_step}
+\end{align}
+Multiplying eq. \ref{pos_step} by 4 gives
+\begin{align}
+    4f(x+h)=4f(x)+4hf'(x)+\frac{4h^2}{2}f''(x)+\frac{4h^3}{6}f^{(3)}(x)+...\ .
+    \label{4pos_step}
+\end{align}
+Subtracting eq. \ref{4pos_step} from eq. \ref{2pos_step} gives
+\begin{align}
+    f(x+2h)-4f(x+h)=-3f(x)-2hf'(x)\ .
+    \label{trip_diff}
+\end{align}
+Truncate eq. \ref{trip_diff} at the $f'(x)$ term, rearrange terms, and divide by $2h$ to get 
+\begin{align}
+    f'(x)=\frac{-3f(x)+4f(x+h)-f(x+2h)}{2h}\ .
+    \label{trip_point}
+\end{align}
+Eq. \ref{trip_point} is the form of the triple-point forward differencing scheme.
+\section{Electric Potential and Field of 50 Charged Particles}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{potentialHW7.png}
+    \caption{The electric potential and electric field lines over an area containing 50 particles of random position and charge.}
+    \label{fig:VandE}
+\end{figure}
+
+The electric potential and electric field lines over an area containing 50 particles with random charges and position can be seen in Figure \ref{fig:VandE}. Due to the way the electric field lines are spaced, there are some spikes in magnitude when the arrow is close to a particle. This results in an inconsistent, but accurate, representation of the field around each particle.
+
+\section{Damped Harmonic Oscillators}
+
+\begin{figure}[h!]
+    \centering
+    
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{harmosc_c0.png}
+        \caption{Harmonic oscillator with damping constant C = 0.}
+        \label{fig:harmosc_c0}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{harmosc_c1.73.png}
+        \caption{Harmonic oscillator with damping constant C = $\sqrt{\frac{2k}{m}}$.}
+        \label{fig:harmosc_c1.73}
+    \end{minipage}
+    \vspace{1em} 
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{harmosc_c2.45.png}
+        \caption{Harmonic oscillator with damping constant C = $\sqrt{\frac{4k}{m}}$.}
+        \label{fig:harmosc_c2.45}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{harmosc_c3.0.png}
+        \caption{Harmonic oscillator with damping constant C = $\sqrt{\frac{6k}{m}}$.}
+        \label{fig:harmosc_c3.0}
+    \end{minipage}
+
+\end{figure}
+
+In this section, we discuss the displacement over time for harmonic oscillators under the following damping conditions:
+\begin{itemize}
+    \item No damping
+    \item Underdamped
+    \item Critically damped
+    \item Overdamped
+\end{itemize}
+In each case m = 2 kg and k = 3 N/m.
+The case in Figure \ref{fig:harmosc_c0} has a damping constant of $C=0 \; \text{s}^{-1}$. This has a regular periodic motion with constant wavelength, amplitude, and frequency.
+The case in Figure \ref{fig:harmosc_c1.73} has a damping constant of $C=\sqrt{2k/m}$. This is an example of under damping. It shoots slightly past equilibrium and never quite settles.
+The case in Figure \ref{fig:harmosc_c2.45} has a damping harmonic constant of $C=\sqrt{4k/m}$. This is an example of critical damping. It returns to and settles at equilibrium in the shortest time possible.
+The case in Figure \ref{fig:harmosc_c3.0} has a damping constant of $C=\sqrt{6k/m}$. This is an example of over damping. It returns to and settles at equilibrium, but takes longer than the case with critical damping.
+
+\section{Cycling without Drag}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{bicycle.png}
+    \caption{Velocity of a cyclist starting from rest.}
+    \label{fig:bicycle}
+\end{figure}
+
+A cyclist starting from rest and accelerating without experiencing drag will experience an endless increase in speed. Obviously, this is not the case for a real world situation where there are forces opposing the driving force. The plot of velocity vs time for a cyclist without drag can be seen in Figure \ref{fig:bicycle}.
+
+\end{document}

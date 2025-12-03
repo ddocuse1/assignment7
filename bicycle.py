@@ -29,4 +29,5 @@ plt.plot(T,V)
 plt.title('Velocity vs Time')
 plt.xlabel('Time (s)')
 plt.ylabel('Velocity (m/s)')
-plt.savefig('bicycle.png')
+plt.show()
+#plt.savefig('bicycle.png') #uncomment to save figs
